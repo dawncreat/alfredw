@@ -1,0 +1,224 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Defaults; overwritten by the active theme at runtime. */
+  --window-bg: #1e1f24;
+  --input-text: #f5f6fa;
+  --input-placeholder: #5c5f6e;
+  --result-title: #e8e9ef;
+  --result-subtitle: #8b8e9c;
+  --selection-bg: #3b4de0;
+  --selection-title: #ffffff;
+  --selection-subtitle: #c3c9ff;
+  --accent: #5b6cff;
+  --border: #33343c;
+  --hint: #6a6d7c;
+  --font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --input-font-size: 28px;
+  --title-font-size: 16px;
+  --subtitle-font-size: 12px;
+  --radius: 12px;
+  --window-opacity: 0.97;
+  --blur: 24px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: transparent;
+  font-family: var(--font-family);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ---------------- Launcher window ---------------- */
+
+.launcher {
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--window-bg) calc(var(--window-opacity) * 100%), transparent);
+  backdrop-filter: blur(var(--blur));
+  overflow: hidden;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+.query-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.query-row .mode-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--selection-title);
+  background: var(--accent);
+  border-radius: 6px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.query-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--input-text);
+  font-size: var(--input-font-size);
+  font-family: var(--font-family);
+  font-weight: 300;
+  min-width: 0;
+}
+
+.query-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.results {
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+
+.results::-webkit-scrollbar {
+  width: 8px;
+}
+.results::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  cursor: default;
+}
+
+.result-row.selected {
+  background: var(--selection-bg);
+}
+
+.result-icon {
+  font-size: 26px;
+  width: 34px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.result-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-title {
+  color: var(--result-title);
+  font-size: var(--title-font-size);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-subtitle {
+  color: var(--result-subtitle);
+  font-size: var(--subtitle-font-size);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-row.selected .result-title {
+  color: var(--selection-title);
+}
+.result-row.selected .result-subtitle {
+  color: var(--selection-subtitle);
+}
+
+.result-shortcut {
+  color: var(--hint);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.result-row.selected .result-shortcut {
+  color: var(--selection-subtitle);
+}
+
+.footer-hints {
+  display: flex;
+  gap: 14px;
+  padding: 6px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--hint);
+  font-size: 11px;
+  justify-content: flex-end;
+}
+
+.empty-hint {
+  padding: 18px 16px;
+  color: var(--hint);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------------- Clipboard viewer ---------------- */
+
+.clip-split {
+  display: flex;
+  border-top: 1px solid var(--border);
+  min-height: 0;
+}
+
+.clip-list {
+  width: 46%;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+.clip-preview {
+  flex: 1;
+  padding: 12px;
+  overflow: auto;
+  color: var(--result-title);
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.clip-preview img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* ---------------- Large type overlay ---------------- */
+
+.large-type-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 14, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.large-type-text {
+  color: #fff;
+  font-size: 64px;
+  font-weight: 600;
+  text-align: center;
+  word-break: break-word;
+  max-width: 100%;
+  user-select: text;
+}
